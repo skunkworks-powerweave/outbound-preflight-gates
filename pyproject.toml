@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "outbound-preflight-gates"
+version = "1.0.0"
+description = "A fail-closed preflight engine for automated outbound actions: seven independent gates (format, legal footer, send-window, do-not-contact, recipient-issue, cadence, idempotency) that default to BLOCK/DEFER when their evidence is missing or their infrastructure fails."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Tarun Bhasin" }]
+keywords = ["preflight", "outbound", "compliance", "fail-closed", "rate-limit", "cadence", "do-not-contact", "safety"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+# Pre-3.9 interpreters need the zoneinfo backport for the send-window /
+# quiet-hours gates; 3.9+ has zoneinfo in the standard library.
+tzdata = ["backports.zoneinfo; python_version < '3.9'"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/outbound_preflight_gates"]
